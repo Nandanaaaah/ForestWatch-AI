@@ -1,0 +1,40 @@
+# Virtual environments
+venv/
+.venv/
+env/
+
+# Python cache
+__pycache__/
+*.pyc
+.ipynb_checkpoints/
+
+# Large satellite data (keep folders via .gitkeep)
+data/raw/*
+data/processed/*
+!data/raw/.gitkeep
+!data/processed/.gitkeep
+*.tif
+*.tiff
+*.jp2
+*.SAFE/
+*.zip
+*.npy
+*.npz
+
+# Model weights
+models/*
+!models/.gitkeep
+*.pt
+*.pth
+*.ckpt
+
+# Generated outputs and database
+outputs/*
+!outputs/.gitkeep
+database/*.db
+database/*.sqlite
+
+# Editor / OS
+.vscode/
+.DS_Store
+Thumbs.db
