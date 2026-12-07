@@ -38,3 +38,11 @@ database/*.sqlite
 .vscode/
 .DS_Store
 Thumbs.db
+# Generated training dataset
+/data/dataset/
+
+# Temporary Colab training package
+/colab_package/
+
+# Accidental nested project folder
+/ForestWatch-AI/

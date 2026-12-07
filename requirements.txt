@@ -1,7 +1,6 @@
-
 numpy
 rasterio
 matplotlib
 scipy==1.18.1
 shapely==2.2.0
-d
+torch==2.15.0
