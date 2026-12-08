@@ -1,0 +1,7 @@
+class_value,class_name,rule,pixels,percent_of_all_pixels,percent_of_valid_pixels,hectares,square_km
+0,Excluded (not comparable),comparable mask = 0 or NDVI change NoData,11126,0.6862,,111.3128,1.113128
+1,Severe vegetation loss,change <= -0.25,17247,1.0637,1.0711,172.5518,1.725518
+2,Moderate vegetation loss,-0.25 < change <= -0.1,29630,1.8274,1.84,296.4405,2.964405
+3,Relatively stable,-0.1 < change < 0.1,1335468,82.3646,82.9337,13361.0144,133.610144
+4,Moderate vegetation gain,0.1 <= change < 0.25,204163,12.5917,12.6787,2042.5984,20.425984
+5,Strong vegetation gain,change >= 0.25,23776,1.4664,1.4765,237.8728,2.378728

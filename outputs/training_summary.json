@@ -1,0 +1,13 @@
+{
+    "device": "cuda",
+    "smoke_test": false,
+    "epochs_completed": 30,
+    "best_epoch": 28,
+    "best_validation_f1_at_0.5": 0.9934469200524245,
+    "selected_threshold": 0.2,
+    "validation_f1_tuned": 0.9960835509138382,
+    "positive_class_weight": 13.748331848894363,
+    "checkpoint": "/content/ForestWatch-AI/models/best_unet.pth",
+    "test_set_used": false,
+    "label_type": "NDVI-derived weak labels"
+}

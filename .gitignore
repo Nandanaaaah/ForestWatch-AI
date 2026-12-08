@@ -46,3 +46,15 @@ Thumbs.db
 
 # Accidental nested project folder
 /ForestWatch-AI/
+
+# Day 7 - Public dashboard deployment assets
+!/database/forestwatch.db
+!/outputs/*.png
+!/outputs/*.csv
+!/outputs/*.json
+!/outputs/*.geojson
+!/outputs/*.txt
+
+# Exclude temporary tests
+/outputs/smoke_test/
+/outputs/day1_test.png

@@ -1,0 +1,56 @@
+{
+  "threshold": 0.2,
+  "minimum_cluster_pixels": 10,
+  "connectivity": 8,
+  "polygon_connectivity": 4,
+  "pixel_area_m2": 100.0474322894306,
+  "valid_pixels": 1610284,
+  "total_hotspots": 981,
+  "total_retained_pixels": 207041,
+  "total_retained_area_ha": 2071.3920428636,
+  "categories": {
+    "both_methods": {
+      "raw_clusters": 455,
+      "retained_clusters": 98,
+      "removed_clusters": 357,
+      "raw_pixels": 13706,
+      "retained_pixels": 12749,
+      "removed_pixels": 957,
+      "raw_area_ha": 137.12501069589356,
+      "retained_area_ha": 127.55047142579507,
+      "removed_area_ha": 9.574539270098509
+    },
+    "ai_only": {
+      "raw_clusters": 2629,
+      "retained_clusters": 869,
+      "removed_clusters": 1760,
+      "raw_pixels": 199510,
+      "retained_pixels": 193728,
+      "removed_pixels": 5782,
+      "raw_area_ha": 1996.04632160643,
+      "retained_area_ha": 1938.198896256681,
+      "removed_area_ha": 57.847425349748775
+    },
+    "ndvi_only": {
+      "raw_clusters": 412,
+      "retained_clusters": 14,
+      "removed_clusters": 398,
+      "raw_pixels": 1256,
+      "retained_pixels": 564,
+      "removed_pixels": 692,
+      "raw_area_ha": 12.565957495552484,
+      "retained_area_ha": 5.642675181123885,
+      "removed_area_ha": 6.923282314428598
+    }
+  },
+  "all_geometries_valid": true,
+  "threshold_modified": false,
+  "independent_confirmation": false,
+  "limitations": [
+    "AI trained using NDVI-derived weak labels.",
+    "Agreement is not independent confirmation.",
+    "AI-only candidates require further validation.",
+    "Spatial filtering does not establish correctness.",
+    "Small genuine changes may be removed."
+  ]
+}

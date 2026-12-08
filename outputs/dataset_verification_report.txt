@@ -1,0 +1,87 @@
+======================================================================
+ForestWatch AI - dataset verification
+======================================================================
+[PASS] All dataset files exist - 15 files found
+
+--- Shapes, dtypes, channel order ---
+[PASS] Channel order in config is 2019 B02,B03,B04,B08 then 2026 B02,B03,B04,B08 - ['2019_B02', '2019_B03', '2019_B04', '2019_B08', '2026_B02', '2026_B03', '2026_B04', '2026_B08']
+         train: 55 patches, images (55, 8, 128, 128) float32
+         val: 11 patches, images (11, 8, 128, 128) float32
+         test: 11 patches, images (11, 8, 128, 128) float32
+[PASS] Array shapes, dtypes and patch counts match config and manifest
+
+--- Label values ---
+         train: label values present [0, 1, 255]
+         val: label values present [0, 1, 255]
+         test: label values present [0, 1, 255]
+[PASS] Label values are only 0, 1, 255
+
+--- Invalid-pixel handling ---
+[PASS] No invalid input pixel carries a training label (valid==0 -> label 255) - 0 violations
+[PASS] Invalid input pixels are zeroed in every channel - 0 nonzero values
+[PASS] No NaN/inf anywhere in images - 0 non-finite values
+[PASS] valid masks contain only 0/1
+
+--- Consistency with original rasters ---
+[PASS] Every saved channel equals its source band at the stated position (channel order verified against raw files)
+[PASS] Saved valid masks equal validity recomputed from raw bands - 0 patches differ
+[PASS] Saved labels equal source labels (255 where input invalid) - 0 patches differ
+[PASS] Unknown source labels remain 255 (never converted to negatives) - 0 pixels changed
+[PASS] Saved hotspot IDs equal source hotspot_ids.tif - 0 patches differ
+
+--- Spatial separation / overlap ---
+[PASS] No duplicate patch IDs or grid positions
+[PASS] All patch windows lie inside the (padded) grid
+[PASS] No pixel overlap between any two patches (all splits) - 0 overlapping pairs
+[PASS] Different splits are separated by >= 1 empty patch(es) - minimum gap = 1 patch(es)
+         minimum edge-to-edge distance between splits: 128 px ~ 1280 m
+
+--- Duplicate patches ---
+[PASS] No identical patch content across splits - 0 duplicates
+[PASS] No identical patch content within a split - 0 duplicates
+
+--- Hotspot leakage ---
+         train: 38 distinct hotspot IDs
+         val: 14 distinct hotspot IDs
+         test: 10 distinct hotspot IDs
+[PASS] No hotspot ID occurs in more than one split
+[PASS] Every positive pixel has a hotspot ID (leakage is trackable) - 0 untracked positive pixels
+[PASS] Manifest and config hotspot lists match the saved arrays
+
+--- Normalisation is train-only ---
+[PASS] normalization.json declares source_split = train
+[PASS] normalization channel names match
+[PASS] Stored mean/std reproduce exactly from TRAIN arrays - max |dmean|=0.00e+00 max |dstd|=0.00e+00
+[PASS] Normalisation pixel count excludes val/test pixels - used 828,672 of 1,183,700 valid pixels
+         val: max|mean diff| vs train = 0.0129  (informational: differences are expected)
+         test: max|mean diff| vs train = 0.0132  (informational: differences are expected)
+
+--- Class distributions ---
+[PASS] train: contains positive AND negative pixels - pos=3,067 neg=579,714 pos%=0.53% unknown=318,339
+[PASS] train: class counts match config
+[PASS] val: contains positive AND negative pixels - pos=764 neg=96,208 pos%=0.79% unknown=83,252
+[PASS] val: not artificially balanced (some patches have no positives) - 7 of 11 patches without positives
+[PASS] val: class counts match config
+[PASS] test: contains positive AND negative pixels - pos=1,009 neg=94,489 pos%=1.06% unknown=84,726
+[PASS] test: not artificially balanced (some patches have no positives) - 6 of 11 patches without positives
+[PASS] test: class counts match config
+[PASS] train: area share 70.0% within 10 points of target 70%
+[PASS] val: area share 14.8% within 10 points of target 15%
+[PASS] test: area share 15.2% within 10 points of target 15%
+[PASS] Recommended positive class weight = train neg/pos - stored=189.01662862732312 recomputed=189.01662862732312
+[PASS] Class weight declared as computed from train labels only
+
+--- Metadata and manifest ---
+[PASS] dataset_config.json has all required keys - []
+[PASS] Manifest has all required columns
+[PASS] Config says dataset is usable - []
+[PASS] Config documents weak-label limitation
+[PASS] Manifest per-patch counts and indices match the saved arrays
+[PASS] Manifest split names are valid
+[PASS] Manifest covers every grid cell once - 108 rows vs 108 cells
+         edge mode=pad padded_pixels=148,062 omitted_pixels=0
+
+======================================================================
+RESULT: 46 passed, 0 CRITICAL failure(s), 0 warning(s)
+Reminder: labels are weak heuristics; passing these checks proves the dataset is consistent and leak-free at patch/hotspot level, not that labels are correct or that a model will generalise.
+======================================================================

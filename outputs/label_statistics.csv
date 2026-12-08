@@ -1,0 +1,9 @@
+label_value,category,pixels,percent_of_all_pixels,percent_of_valid_pixels,hectares,square_km
+1,Loss candidate (weak label),13734,0.847,0.8529,137.4051,1.374051
+0,Stable vegetation candidate (weak label),934105,57.6107,58.0087,9345.4807,93.454807
+255,Unknown / excluded - TOTAL,673571,41.5423,,6738.9049,67.389049
+255,  Excluded: not comparable / invalid,11126,0.6862,,111.3128,1.113128
+255,  Unknown: loss-candidate cluster removed by size filter,1228,0.0757,0.0763,12.2858,0.122858
+255,  Unknown: stable NDVI but SCL not vegetation (both years),0,0.0,0.0,0.0,0.0
+255,  Unknown: stable pixel inside buffer around loss candidate,0,0.0,0.0,0.0,0.0
+255,"  Unknown: valid, matches neither rule",661217,40.7804,41.0621,6615.3063,66.153063

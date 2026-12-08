@@ -1,0 +1,327 @@
+{
+    "valid_pixels": 1610284,
+    "pixel_area_m2": 100.0474322894306,
+    "threshold": 0.2,
+    "region_statistics": {
+        "ai_loss": {
+            "pixels": 213216,
+            "area_ha": 2133.171332302323,
+            "area_km2": 21.331713323023234,
+            "percentage_of_valid_area": 13.240894152832668
+        },
+        "ndvi_unfiltered": {
+            "pixels": 14962,
+            "area_ha": 149.69096819144607,
+            "area_km2": 1.4969096819144607,
+            "percentage_of_valid_area": 0.9291528699285343
+        },
+        "ndvi_filtered": {
+            "pixels": 13734,
+            "area_ha": 137.405143506304,
+            "area_km2": 1.37405143506304,
+            "percentage_of_valid_area": 0.8528930300493577
+        },
+        "overlap_unfiltered": {
+            "pixels": 13706,
+            "area_ha": 137.12501069589356,
+            "area_km2": 1.3712501069589358,
+            "percentage_of_valid_area": 0.8511542063387577
+        },
+        "ai_only_unfiltered": {
+            "pixels": 199510,
+            "area_ha": 1996.04632160643,
+            "area_km2": 19.9604632160643,
+            "percentage_of_valid_area": 12.389739946493911
+        },
+        "ndvi_only_unfiltered": {
+            "pixels": 1256,
+            "area_ha": 12.565957495552484,
+            "area_km2": 0.12565957495552482,
+            "percentage_of_valid_area": 0.07799866358977671
+        },
+        "neither_unfiltered": {
+            "pixels": 1395812,
+            "area_ha": 13964.740655877471,
+            "area_km2": 139.64740655877472,
+            "percentage_of_valid_area": 86.68110718357755
+        },
+        "overlap_filtered": {
+            "pixels": 12800,
+            "area_ha": 128.06071333047117,
+            "area_km2": 1.2806071333047118,
+            "percentage_of_valid_area": 0.7948908391314824
+        },
+        "ai_only_filtered": {
+            "pixels": 200416,
+            "area_ha": 2005.1106189718523,
+            "area_km2": 20.05110618971852,
+            "percentage_of_valid_area": 12.446003313701185
+        },
+        "ndvi_only_filtered": {
+            "pixels": 934,
+            "area_ha": 9.344430175832818,
+            "area_km2": 0.09344430175832817,
+            "percentage_of_valid_area": 0.058002190917875354
+        },
+        "known_reference": {
+            "pixels": 947839,
+            "area_ha": 9482.885817378163,
+            "area_km2": 94.82885817378161,
+            "percentage_of_valid_area": 58.861604536839465
+        },
+        "unknown_reference": {
+            "pixels": 662445,
+            "area_ha": 6627.592128297186,
+            "area_km2": 66.27592128297186,
+            "percentage_of_valid_area": 41.138395463160535
+        },
+        "unknown_ai_loss": {
+            "pixels": 200332,
+            "area_ha": 2004.270220540621,
+            "area_km2": 20.04270220540621,
+            "percentage_of_valid_area": 12.440786842569384
+        },
+        "unknown_ai_non_loss": {
+            "pixels": 462113,
+            "area_ha": 4623.3219077565645,
+            "area_km2": 46.23321907756565,
+            "percentage_of_valid_area": 28.697608620591154
+        },
+        "known_ai_loss": {
+            "pixels": 12884,
+            "area_ha": 128.9011117617024,
+            "area_km2": 1.2890111176170238,
+            "percentage_of_valid_area": 0.8001073102632826
+        }
+    },
+    "full_image_weak_label_agreement": {
+        "true_positive": 12800,
+        "true_negative": 934021,
+        "false_positive": 84,
+        "false_negative": 934,
+        "precision": 0.9934802856255821,
+        "recall": 0.9319935925440512,
+        "f1": 0.9617552032459238,
+        "iou": 0.9263279779997106,
+        "accuracy": 0.9989259779350712,
+        "evaluated_pixels": 947839
+    },
+    "spatial_agreement": {
+        "ai_vs_unfiltered_ndvi_iou": 0.06390577791040322,
+        "ai_vs_filtered_ndvi_iou": 0.059771188419332245,
+        "ai_to_unfiltered_area_ratio": 14.250501269883705,
+        "unknown_fraction_of_ai_loss": 0.9395730151583371,
+        "ai_loss_fraction_within_unknown": 0.3024130305157409
+    },
+    "ndvi_statistics": {
+        "ai_loss": {
+            "ndvi_2019": {
+                "count": 213216,
+                "mean": 0.4797818064689636,
+                "median": 0.45723313093185425,
+                "minimum": -0.5248042345046997,
+                "maximum": 0.9172074198722839,
+                "p05": 0.3239993751049042,
+                "p95": 0.7826086282730103
+            },
+            "ndvi_2026": {
+                "count": 213216,
+                "mean": 0.5440564155578613,
+                "median": 0.5412516593933105,
+                "minimum": -0.21754084527492523,
+                "maximum": 0.9234285950660706,
+                "p05": 0.24474431574344635,
+                "p95": 0.7927464842796326
+            },
+            "ndvi_change": {
+                "count": 213216,
+                "mean": 0.0642746239900589,
+                "median": 0.10017812252044678,
+                "minimum": -0.9003339409828186,
+                "maximum": 1.0319793224334717,
+                "p05": -0.3310079276561737,
+                "p95": 0.294940710067749
+            },
+            "ai_score": {
+                "count": 213216,
+                "mean": 0.4285571873188019,
+                "median": 0.38732483983039856,
+                "minimum": 0.20000042021274567,
+                "maximum": 1.0,
+                "p05": 0.2205491065979004,
+                "p95": 0.987103283405304
+            },
+            "fraction_ndvi_decreased": 0.25338154735104307,
+            "fraction_ndvi_increased": 0.7466137625694131
+        },
+        "ai_only_unfiltered": {
+            "ndvi_2019": {
+                "count": 199510,
+                "mean": 0.45911651849746704,
+                "median": 0.4509538412094116,
+                "minimum": -0.5248042345046997,
+                "maximum": 0.9142113924026489,
+                "p05": 0.3207119107246399,
+                "p95": 0.6294440031051636
+            },
+            "ndvi_2026": {
+                "count": 199510,
+                "mean": 0.5560726523399353,
+                "median": 0.5478706955909729,
+                "minimum": -0.21754084527492523,
+                "maximum": 0.9234285950660706,
+                "p05": 0.3244151771068573,
+                "p95": 0.7968246340751648
+            },
+            "ndvi_change": {
+                "count": 199510,
+                "mean": 0.09695613384246826,
+                "median": 0.11161242425441742,
+                "minimum": -0.8467743396759033,
+                "maximum": 1.0319793224334717,
+                "p05": -0.17590034008026123,
+                "p95": 0.2997013032436371
+            },
+            "ai_score": {
+                "count": 199510,
+                "mean": 0.39670097827911377,
+                "median": 0.3805784285068512,
+                "minimum": 0.20000042021274567,
+                "maximum": 1.0,
+                "p05": 0.21934440732002258,
+                "p95": 0.8887352347373962
+            },
+            "fraction_ndvi_decreased": 0.20209012079595007,
+            "fraction_ndvi_increased": 0.7979048669239637
+        },
+        "overlap_unfiltered": {
+            "ndvi_2019": {
+                "count": 13706,
+                "mean": 0.7805940508842468,
+                "median": 0.7896696329116821,
+                "minimum": 0.6500136256217957,
+                "maximum": 0.9172074198722839,
+                "p05": 0.6717042326927185,
+                "p95": 0.8720969557762146
+            },
+            "ndvi_2026": {
+                "count": 13706,
+                "mean": 0.36914360523223877,
+                "median": 0.41968443989753723,
+                "minimum": -0.07542264461517334,
+                "maximum": 0.5999999642372131,
+                "p05": 0.13914130628108978,
+                "p95": 0.5816847681999207
+            },
+            "ndvi_change": {
+                "count": 13706,
+                "mean": -0.41145041584968567,
+                "median": -0.3771287798881531,
+                "minimum": -0.9003339409828186,
+                "maximum": -0.20007753372192383,
+                "p05": -0.6691025495529175,
+                "p95": -0.2172001153230667
+            },
+            "ai_score": {
+                "count": 13706,
+                "mean": 0.8922685980796814,
+                "median": 0.9836651086807251,
+                "minimum": 0.20005133748054504,
+                "maximum": 1.0,
+                "p05": 0.3750322163105011,
+                "p95": 0.9999374151229858
+            },
+            "fraction_ndvi_decreased": 1.0,
+            "fraction_ndvi_increased": 0.0
+        },
+        "ndvi_only_unfiltered": {
+            "ndvi_2019": {
+                "count": 1256,
+                "mean": 0.7686914205551147,
+                "median": 0.7781137228012085,
+                "minimum": 0.6503856182098389,
+                "maximum": 0.9014551043510437,
+                "p05": 0.6715238094329834,
+                "p95": 0.838147759437561
+            },
+            "ndvi_2026": {
+                "count": 1256,
+                "mean": 0.5129947066307068,
+                "median": 0.5271472930908203,
+                "minimum": 0.16584332287311554,
+                "maximum": 0.5998940467834473,
+                "p05": 0.3804302215576172,
+                "p95": 0.5930681228637695
+            },
+            "ndvi_change": {
+                "count": 1256,
+                "mean": -0.25569671392440796,
+                "median": -0.2443256676197052,
+                "minimum": -0.5494898557662964,
+                "maximum": -0.20000794529914856,
+                "p05": -0.3481864333152771,
+                "p95": -0.20425009727478027
+            },
+            "ai_score": {
+                "count": 1256,
+                "mean": 0.08123811334371567,
+                "median": 0.06960026919841766,
+                "minimum": 0.00024603711790405214,
+                "maximum": 0.19978395104408264,
+                "p05": 0.003909936174750328,
+                "p95": 0.18764925003051758
+            },
+            "fraction_ndvi_decreased": 1.0,
+            "fraction_ndvi_increased": 0.0
+        },
+        "unknown_ai_loss": {
+            "ndvi_2019": {
+                "count": 200332,
+                "mean": 0.460279643535614,
+                "median": 0.45129522681236267,
+                "minimum": -0.5248042345046997,
+                "maximum": 0.9142113924026489,
+                "p05": 0.32089105248451233,
+                "p95": 0.6356071829795837
+            },
+            "ndvi_2026": {
+                "count": 200332,
+                "mean": 0.5555216073989868,
+                "median": 0.5475479364395142,
+                "minimum": -0.21754084527492523,
+                "maximum": 0.9234285950660706,
+                "p05": 0.3226039409637451,
+                "p95": 0.7965883612632751
+            },
+            "ndvi_change": {
+                "count": 200332,
+                "mean": 0.09524194896221161,
+                "median": 0.11099579930305481,
+                "minimum": -0.8467743396759033,
+                "maximum": 1.0319793224334717,
+                "p05": -0.18515239655971527,
+                "p95": 0.2993690073490143
+            },
+            "ai_score": {
+                "count": 200332,
+                "mean": 0.3986257016658783,
+                "median": 0.3809991478919983,
+                "minimum": 0.20000042021274567,
+                "maximum": 1.0,
+                "p05": 0.21942216157913208,
+                "p95": 0.9024792909622192
+            },
+            "fraction_ndvi_decreased": 0.2054439630213845,
+            "fraction_ndvi_increased": 0.7945510452648603
+        }
+    },
+    "independent_evaluation": false,
+    "threshold_modified": false,
+    "limitations": [
+        "Full image includes training regions.",
+        "Weak labels are not independent ground truth.",
+        "Unknown regions excluded from agreement metrics.",
+        "AI-only detections require external validation.",
+        "Seasonal and agricultural changes may affect predictions."
+    ]
+}
