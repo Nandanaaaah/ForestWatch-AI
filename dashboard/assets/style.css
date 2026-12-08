@@ -1,0 +1,163 @@
+
+/* ForestWatch-AI Dashboard Theme */
+
+:root {
+    --forest-bg: #0B1411;
+    --forest-card: #14251D;
+    --forest-green: #52C98B;
+    --forest-border: #294438;
+    --forest-muted: #9CB5A6;
+    --forest-text: #E6F5EC;
+}
+
+.stApp {
+    background-color: var(--forest-bg);
+    color: var(--forest-text);
+}
+
+.block-container {
+    padding-top: 2rem;
+    padding-bottom: 3rem;
+    max-width: 1500px;
+}
+
+/* Sidebar */
+
+[data-testid="stSidebar"] {
+    background-color: #101E17;
+    border-right: 1px solid var(--forest-border);
+}
+
+/* Headings */
+
+h1, h2, h3 {
+    color: var(--forest-text);
+    font-weight: 700;
+}
+
+/* Metric cards */
+
+[data-testid="stMetric"] {
+    background-color: var(--forest-card);
+    border: 1px solid var(--forest-border);
+    border-radius: 14px;
+    padding: 20px;
+    min-height: 115px;
+}
+
+[data-testid="stMetricValue"] {
+    color: var(--forest-green);
+    font-weight: 700;
+}
+
+/* Dashboard header */
+
+.forest-header {
+    background: linear-gradient(
+        135deg,
+        #142D20,
+        #0B1411
+    );
+    border: 1px solid var(--forest-border);
+    border-radius: 18px;
+    padding: 30px;
+    margin-bottom: 25px;
+}
+
+.forest-title {
+    font-size: 36px;
+    font-weight: 800;
+    color: var(--forest-green);
+    margin-bottom: 8px;
+}
+
+.forest-subtitle {
+    font-size: 15px;
+    color: var(--forest-muted);
+    line-height: 1.7;
+}
+
+/* Information panels */
+
+.forest-panel {
+    background: var(--forest-card);
+    border: 1px solid var(--forest-border);
+    border-radius: 14px;
+    padding: 22px;
+    margin-bottom: 18px;
+}
+
+/* Scientific warning */
+
+.forest-warning {
+    background: #292519;
+    border-left: 4px solid #E5B567;
+    border-radius: 8px;
+    color: #F2D7A2;
+    padding: 16px;
+    margin: 15px 0;
+}
+
+/* Buttons */
+
+.stButton > button,
+.stDownloadButton > button {
+    border: 1px solid var(--forest-green);
+    border-radius: 9px;
+    background: var(--forest-card);
+    color: var(--forest-text);
+    font-weight: 600;
+}
+
+.stButton > button:hover,
+.stDownloadButton > button:hover {
+    background: #214B35;
+    color: white;
+    border-color: var(--forest-green);
+}
+
+/* Tables */
+
+[data-testid="stDataFrame"] {
+    border: 1px solid var(--forest-border);
+    border-radius: 12px;
+    overflow: hidden;
+}
+
+/* Images */
+
+[data-testid="stImage"] img {
+    border-radius: 12px;
+}
+
+/* Footer */
+
+.forest-footer {
+    text-align: center;
+    color: var(--forest-muted);
+    font-size: 12px;
+    padding: 25px 0;
+    border-top: 1px solid var(--forest-border);
+    margin-top: 30px;
+}
+
+/* Mobile responsiveness */
+
+@media (max-width: 768px) {
+    .block-container {
+        padding: 1rem;
+    }
+
+    .forest-title {
+        font-size: 27px;
+    }
+
+    .forest-header {
+        padding: 18px;
+    }
+
+    [data-testid="stMetric"] {
+        padding: 12px;
+        min-height: 90px;
+    }
+}
