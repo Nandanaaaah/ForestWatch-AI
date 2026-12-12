@@ -1,4 +1,4 @@
-﻿
+
 """
 ForestWatch-AI - Dashboard Overview
 """
@@ -41,8 +41,8 @@ def render():
     st.subheader("Environmental Monitoring Overview")
 
     st.caption(
-        "RondÃ´nia, Brazil | Sentinel-2 L2A | "
-        "2019â€“2026"
+        "Rondônia, Brazil | Sentinel-2 L2A | "
+        "2019–2026"
     )
 
     # Main statistics
@@ -51,7 +51,7 @@ def render():
 
     c1.metric(
         "Total Study Area",
-        f"{summary['total_area_km2']:.2f} kmÂ²"
+        f"{summary['total_area_km2']:.2f} km²"
     )
 
     c2.metric(
@@ -75,7 +75,7 @@ def render():
 
     c1.metric(
         "Comparable Area",
-        f"{summary['valid_area_km2']:.2f} kmÂ²"
+        f"{summary['valid_area_km2']:.2f} km²"
     )
 
     c2.metric(

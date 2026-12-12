@@ -1,4 +1,4 @@
-﻿
+
 """
 ForestWatch-AI
 Interactive Satellite Vegetation Monitoring Dashboard
@@ -21,7 +21,7 @@ sys.path.insert(0, str(SCRIPTS))
 
 st.set_page_config(
     page_title="ForestWatch-AI",
-    page_icon="ðŸŒ³",
+    page_icon="🌳",
     layout="wide",
     initial_sidebar_state="expanded"
 )
@@ -57,7 +57,7 @@ except (sqlite3.Error, OSError, ValueError, KeyError) as error:
 
 with st.sidebar:
 
-    st.markdown("## ðŸŒ³ ForestWatch-AI")
+    st.markdown("## 🌳 ForestWatch-AI")
 
     st.caption(
         "SATELLITE INTELLIGENCE PLATFORM"
@@ -114,7 +114,7 @@ st.markdown(
             Satellite-based vegetation change monitoring
             and deep learning-assisted hotspot detection.
             <br>
-            RondÃ´nia, Brazil | 2019â€“2026
+            Rondônia, Brazil | 2019–2026
         </div>
     </div>
     """,
@@ -155,7 +155,7 @@ def temporary_overview():
 
     c1.metric(
         "Study Area",
-        f"{summary['total_area_km2']:.2f} kmÂ²"
+        f"{summary['total_area_km2']:.2f} km²"
     )
 
     c2.metric(
@@ -216,9 +216,9 @@ st.markdown(
     <div class="forest-footer">
         ForestWatch-AI | Satellite Intelligence
         & Environmental Monitoring<br>
-        Sentinel-2 Â· PyTorch Â· SQLite Â· Streamlit
+        Sentinel-2 · PyTorch · SQLite · Streamlit
         <br>
-        Research prototype â€” Independent validation pending
+        Research prototype — Independent validation pending
     </div>
     """,
     unsafe_allow_html=True
