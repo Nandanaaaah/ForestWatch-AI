@@ -1,7 +1,7 @@
 
 """
 ForestWatch-AI
-Interactive Satellite Vegetation Monitoring Dashboard
+Canopy Monitor - Global Vegetation Intelligence
 """
 
 import sys
@@ -20,207 +20,217 @@ CSS_FILE = ROOT / "dashboard" / "assets" / "style.css"
 sys.path.insert(0, str(SCRIPTS))
 
 st.set_page_config(
-    page_title="ForestWatch-AI",
-    page_icon="🌳",
+    page_title="Canopy Monitor | ForestWatch-AI",
+    page_icon="🌿",
     layout="wide",
-    initial_sidebar_state="expanded"
+    initial_sidebar_state="collapsed"
 )
 
-# Load custom styling
+# Shared website styling
 
 if CSS_FILE.exists():
+
     st.markdown(
         f"<style>{CSS_FILE.read_text(encoding='utf-8-sig')}</style>",
         unsafe_allow_html=True
     )
 
-# Verify database availability
-
-if not DATABASE.exists():
-    st.error("ForestWatch database is missing.")
-    st.code("python scripts/build_database.py")
-    st.stop()
-
-from backend import get_dashboard_summary
-
-@st.cache_data(ttl=300)
-def load_summary():
-    return get_dashboard_summary()
-
-try:
-    summary = load_summary()
-except (sqlite3.Error, OSError, ValueError, KeyError) as error:
-    st.error(f"Unable to load project database: {error}")
-    st.stop()
-
-# Sidebar navigation
-
-with st.sidebar:
-
-    st.markdown("## 🌳 ForestWatch-AI")
-
-    st.caption(
-        "SATELLITE INTELLIGENCE PLATFORM"
-    )
-
-    st.divider()
-
-    page = st.radio(
-        "NAVIGATION",
-        [
-            "Overview",
-            "Satellite Imagery",
-            "Hotspot Explorer",
-            "AI & Analytics",
-            "Reports & Downloads"
-        ]
-    )
-
-    st.divider()
-
-    st.markdown("### Study Area")
-
-    st.write(summary["study_region"])
-
-    st.caption("Baseline observation")
-    st.write(summary["baseline_date"])
-
-    st.caption("Recent observation")
-    st.write(summary["recent_date"])
-
-    st.caption("Satellite source")
-    st.write("Sentinel-2 L2A")
-
-    st.divider()
-
-    st.markdown("### System Status")
-
-    st.success("Database connected")
-    st.success("Analysis results available")
-
-    st.caption(
-        "Research prototype | Version 1.0"
-    )
-
-# Main dashboard header
-
-st.markdown(
-    """
-    <div class="forest-header">
-        <div class="forest-title">
-            ForestWatch-AI
-        </div>
-        <div class="forest-subtitle">
-            Satellite-based vegetation change monitoring
-            and deep learning-assisted hotspot detection.
-            <br>
-            Rondônia, Brazil | 2019–2026
-        </div>
-    </div>
-    """,
-    unsafe_allow_html=True
-)
-
-# Scientific interpretation notice
-
-st.markdown(
-    """
-    <div class="forest-warning">
-        <b>Research prototype:</b>
-        All detected hotspots represent unverified
-        vegetation-change candidates, not independently
-        confirmed deforestation.
-    </div>
-    """,
-    unsafe_allow_html=True
-)
 
 # Navigation configuration
 
 PAGES = {
     "Overview": "dashboard.overview",
+    "Global Explorer": "dashboard.global_explorer",
     "Satellite Imagery": "dashboard.satellite",
     "Hotspot Explorer": "dashboard.hotspots",
     "AI & Analytics": "dashboard.analytics",
     "Reports & Downloads": "dashboard.reports"
 }
 
-# Temporary overview until modules are developed
 
-def temporary_overview():
-
-    st.subheader("Environmental Monitoring Overview")
-
-    c1, c2, c3, c4 = st.columns(4)
-
-    c1.metric(
-        "Study Area",
-        f"{summary['total_area_km2']:.2f} km²"
-    )
-
-    c2.metric(
-        "Candidate Hotspots",
-        f"{summary['total_hotspots']:,}"
-    )
-
-    c3.metric(
-        "Priority Candidates",
-        summary["priority_hotspots"]
-    )
-
-    c4.metric(
-        "Priority Candidate Area",
-        f"{summary['priority_area_ha']:.2f} ha"
-    )
-
-    st.divider()
-
-    image = OUTPUTS / "day1_satellite_comparison.png"
-
-    if image.exists():
-        st.image(
-            str(image),
-            caption="Sentinel-2 satellite comparison",
-            width="stretch"
-        )
-    else:
-        st.warning("Satellite comparison image missing.")
-
-    st.info(
-        "The complete overview module will be "
-        "implemented in the next development step."
-    )
-
-# Load the selected dashboard module
-
-module = importlib.import_module(PAGES[page])
-
-if callable(getattr(module, "render", None)):
-    module.render()
-
-elif page == "Overview":
-    temporary_overview()
-
-else:
-    st.subheader(page)
-
-    st.info(
-        "This dashboard section is currently "
-        "under development."
-    )
-
-# Footer
+# Website identity
 
 st.markdown(
     """
-    <div class="forest-footer">
-        ForestWatch-AI | Satellite Intelligence
-        & Environmental Monitoring<br>
-        Sentinel-2 · PyTorch · SQLite · Streamlit
-        <br>
-        Research prototype — Independent validation pending
+    <div class="editorial-brand">
+        <div class="editorial-wordmark">
+            canopy.
+        </div>
+        <div class="editorial-tagline">
+            EARTH OBSERVATION & VEGETATION INTELLIGENCE
+        </div>
     </div>
     """,
     unsafe_allow_html=True
 )
 
+
+# Horizontal navigation
+
+page = st.radio(
+    "Website navigation",
+    options=list(PAGES.keys()),
+    horizontal=True,
+    label_visibility="collapsed",
+    key="main_navigation"
+)
+
+st.divider()
+
+
+# Page-specific editorial headings
+
+HEADINGS = {
+    "Overview": (
+        "01 / THE CHANGING EARTH",
+        "A closer look at our planet.",
+        "Satellite observations, environmental change "
+        "and the intelligence behind forest monitoring."
+    ),
+    "Global Explorer": (
+        "02 / GLOBAL OBSERVATION",
+        "Explore a world in transition.",
+        "Choose a location and investigate vegetation "
+        "change using real Sentinel-2 observations."
+    ),
+    "Satellite Imagery": (
+        "03 / SATELLITE ARCHIVE",
+        "Earth, observed from above.",
+        "Explore the original Rondônia, Brazil "
+        "satellite observations from 2019 to 2026."
+    ),
+    "Hotspot Explorer": (
+        "04 / GEOGRAPHIC INTELLIGENCE",
+        "Where the landscape changes.",
+        "Investigate candidate vegetation-loss hotspots "
+        "from our original Brazil case study."
+    ),
+    "AI & Analytics": (
+        "05 / RESEARCH & INTELLIGENCE",
+        "The science behind the signals.",
+        "Explore model evaluation, vegetation statistics "
+        "and the limitations of our Brazil research."
+    ),
+    "Reports & Downloads": (
+        "06 / OPEN RESEARCH",
+        "Evidence worth exploring.",
+        "Access datasets, visualizations and reports "
+        "from the original ForestWatch-AI study."
+    )
+}
+
+eyebrow, heading, description = HEADINGS[page]
+
+st.markdown(
+    f"""
+    <div class="editorial-page-header">
+        <div class="editorial-eyebrow">
+            {eyebrow}
+        </div>
+        <h1>{heading}</h1>
+        <p>{description}</p>
+    </div>
+    """,
+    unsafe_allow_html=True
+)
+
+
+# Database verification for existing research pages
+
+if page != "Global Explorer":
+
+    if not DATABASE.exists():
+
+        st.error("Research database is missing.")
+        st.code("python scripts/build_database.py")
+        st.stop()
+
+    from backend import get_dashboard_summary
+
+    @st.cache_data(ttl=300)
+    def load_summary():
+        return get_dashboard_summary()
+
+    try:
+
+        summary = load_summary()
+
+    except (sqlite3.Error, OSError, ValueError, KeyError) as error:
+
+        st.error(f"Unable to load research database: {error}")
+        st.stop()
+
+    st.caption(
+        "RESEARCH ARCHIVE / "
+        "Rondônia, Brazil / 2019–2026"
+    )
+
+
+# Scientific transparency
+
+st.markdown(
+    """
+    <div class="forest-warning">
+        <b>Research notice.</b>
+        Vegetation-change candidates are not
+        independently confirmed deforestation.
+    </div>
+    """,
+    unsafe_allow_html=True
+)
+
+
+# Render selected page
+
+try:
+
+    module = importlib.import_module(PAGES[page])
+
+    if callable(getattr(module, "render", None)):
+
+        module.render()
+
+    else:
+
+        st.warning("This section is under development.")
+
+except Exception as error:
+
+    st.error(f"Unable to load this section: {error}")
+
+
+# Shared website footer
+
+st.divider()
+
+st.markdown(
+    """
+    <div class="editorial-footer">
+
+        <div class="editorial-footer-brand">
+            canopy.
+        </div>
+
+        <p>
+            Observing Earth. Understanding change.
+        </p>
+
+        <p>
+            An independent environmental monitoring
+            research project by ForestWatch-AI.
+        </p>
+
+        <p>
+            Copernicus Sentinel-2 |
+            Python | Streamlit
+        </p>
+
+        <small>
+            Research prototype.
+            Independent scientific validation pending.
+        </small>
+
+    </div>
+    """,
+    unsafe_allow_html=True
+)
