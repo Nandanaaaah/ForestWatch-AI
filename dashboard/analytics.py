@@ -37,9 +37,11 @@ def show_image(filename, caption):
 def style_chart(fig):
 
     fig.update_layout(
-        template="plotly_dark",
+        template="plotly_white",
         paper_bgcolor="rgba(0,0,0,0)",
         plot_bgcolor="rgba(0,0,0,0)",
+        font_color="#203B2B",
+        font_family="Arial",
         height=400
     )
 
@@ -57,13 +59,7 @@ def render():
     evaluation = metadata["evaluation_report"]
     comparison = metadata["comparison_report"]
 
-    st.subheader("AI Performance & Scientific Analytics")
 
-    st.write(
-        "Evaluate the deep learning model, "
-        "vegetation-change statistics, threshold "
-        "sensitivity and scientific reliability."
-    )
 
     tabs = st.tabs([
         "Model Performance",
@@ -338,7 +334,7 @@ def render():
                 )
 
                 fig.update_traces(
-                    line_color="#52C98B",
+                    line_color="#416443",
                     line_width=3
                 )
 
@@ -386,12 +382,12 @@ def render():
 
         c3.metric(
             "Spatial Agreement IoU",
-            f"{agreement['iou_unfiltered'] * 100:.2f}%"
-            if "iou_unfiltered" in agreement
-            else "6.39%"
+            f"{agreement['ai_vs_unfiltered_ndvi_iou'] * 100:.2f}%"
+            if "ai_vs_unfiltered_ndvi_iou" in agreement
+            else "Unavailable"
         )
 
-        st.error(
+        st.warning(
             "The model produces many positive "
             "predictions outside the weak-label "
             "reference regions. Many AI-only pixels "
@@ -428,9 +424,9 @@ def render():
             color="Category",
             text_auto=".2f",
             color_discrete_map={
-                "Both Methods": "#52C98B",
-                "AI Only": "#E5A34B",
-                "NDVI Only": "#579BE5"
+                "Both Methods": "#416443",
+                "AI Only": "#B17840",
+                "NDVI Only": "#6E8B99"
             },
             title="Pixel-level Detection Agreement",
             labels={"Area": "Area (ha)"}
@@ -540,3 +536,4 @@ def render():
             "seasonally matched imagery and external "
             "model validation."
         )
+

@@ -1,226 +1,97 @@
+"""Canopy — the ForestWatch-AI satellite vegetation monitoring application."""
 
-"""
-ForestWatch-AI
-Interactive Satellite Vegetation Monitoring Dashboard
-"""
-
-import sys
-import sqlite3
 import importlib
+import logging
+import sys
 from pathlib import Path
 
 import streamlit as st
 
 ROOT = Path(__file__).resolve().parent
-SCRIPTS = ROOT / "scripts"
-OUTPUTS = ROOT / "outputs"
-DATABASE = ROOT / "database" / "forestwatch.db"
+sys.path.insert(0, str(ROOT / "scripts"))
 CSS_FILE = ROOT / "dashboard" / "assets" / "style.css"
 
-sys.path.insert(0, str(SCRIPTS))
-
 st.set_page_config(
-    page_title="ForestWatch-AI",
-    page_icon="🌳",
+    page_title="Canopy | ForestWatch-AI",
+    page_icon="🌿",
     layout="wide",
-    initial_sidebar_state="expanded"
+    initial_sidebar_state="collapsed",
 )
-
-# Load custom styling
-
-if CSS_FILE.exists():
-    st.markdown(
-        f"<style>{CSS_FILE.read_text(encoding='utf-8-sig')}</style>",
-        unsafe_allow_html=True
-    )
-
-# Verify database availability
-
-if not DATABASE.exists():
-    st.error("ForestWatch database is missing.")
-    st.code("python scripts/build_database.py")
-    st.stop()
-
-from backend import get_dashboard_summary
-
-@st.cache_data(ttl=300)
-def load_summary():
-    return get_dashboard_summary()
-
-try:
-    summary = load_summary()
-except (sqlite3.Error, OSError, ValueError, KeyError) as error:
-    st.error(f"Unable to load project database: {error}")
-    st.stop()
-
-# Sidebar navigation
-
-with st.sidebar:
-
-    st.markdown("## 🌳 ForestWatch-AI")
-
-    st.caption(
-        "SATELLITE INTELLIGENCE PLATFORM"
-    )
-
-    st.divider()
-
-    page = st.radio(
-        "NAVIGATION",
-        [
-            "Overview",
-            "Satellite Imagery",
-            "Hotspot Explorer",
-            "AI & Analytics",
-            "Reports & Downloads"
-        ]
-    )
-
-    st.divider()
-
-    st.markdown("### Study Area")
-
-    st.write(summary["study_region"])
-
-    st.caption("Baseline observation")
-    st.write(summary["baseline_date"])
-
-    st.caption("Recent observation")
-    st.write(summary["recent_date"])
-
-    st.caption("Satellite source")
-    st.write("Sentinel-2 L2A")
-
-    st.divider()
-
-    st.markdown("### System Status")
-
-    st.success("Database connected")
-    st.success("Analysis results available")
-
-    st.caption(
-        "Research prototype | Version 1.0"
-    )
-
-# Main dashboard header
-
-st.markdown(
-    """
-    <div class="forest-header">
-        <div class="forest-title">
-            ForestWatch-AI
-        </div>
-        <div class="forest-subtitle">
-            Satellite-based vegetation change monitoring
-            and deep learning-assisted hotspot detection.
-            <br>
-            Rondônia, Brazil | 2019–2026
-        </div>
-    </div>
-    """,
-    unsafe_allow_html=True
-)
-
-# Scientific interpretation notice
-
-st.markdown(
-    """
-    <div class="forest-warning">
-        <b>Research prototype:</b>
-        All detected hotspots represent unverified
-        vegetation-change candidates, not independently
-        confirmed deforestation.
-    </div>
-    """,
-    unsafe_allow_html=True
-)
-
-# Navigation configuration
+if CSS_FILE.is_file():
+    st.markdown(f"<style>{CSS_FILE.read_text(encoding='utf-8-sig')}</style>",
+                unsafe_allow_html=True)
 
 PAGES = {
-    "Overview": "dashboard.overview",
-    "Satellite Imagery": "dashboard.satellite",
-    "Hotspot Explorer": "dashboard.hotspots",
-    "AI & Analytics": "dashboard.analytics",
-    "Reports & Downloads": "dashboard.reports"
+    "Home": "dashboard.overview",
+    "Explore": "dashboard.global_explorer",
+    "Imagery": "dashboard.satellite",
+    "Hotspots": "dashboard.hotspots",
+    "Analytics": "dashboard.analytics",
+    "Reports": "dashboard.reports",
 }
 
-# Temporary overview until modules are developed
+HEADINGS = {
+    "Explore": ("Global explorer", "Explore a world in transition.",
+                "Select a location and compare real Sentinel-2 observations."),
+    "Imagery": ("Research archive", "Earth, observed from above.",
+                "Compare the original satellite imagery and vegetation indices from Rondônia, Brazil."),
+    "Hotspots": ("Research archive", "Where the landscape changes.",
+                 "Investigate vegetation-change candidates from the Rondônia case study."),
+    "Analytics": ("Research archive", "The science behind the signals.",
+                  "Understand the methods, U-Net evaluation and uncertainty of the Brazil study."),
+    "Reports": ("Research archive", "Research you can explore.",
+                "Download the original scientific reports, maps and geographic data."),
+}
 
-def temporary_overview():
 
-    st.subheader("Environmental Monitoring Overview")
+def navigate(page):
+    st.session_state.main_navigation = page
 
-    c1, c2, c3, c4 = st.columns(4)
 
-    c1.metric(
-        "Study Area",
-        f"{summary['total_area_km2']:.2f} km²"
+def brand():
+    st.markdown(
+        '<div class="canopy-brand"><span class="canopy-wordmark">canopy.</span>'
+        '<span class="canopy-brand-text">ForestWatch-AI</span></div>',
+        unsafe_allow_html=True,
     )
 
-    c2.metric(
-        "Candidate Hotspots",
-        f"{summary['total_hotspots']:,}"
+
+if st.session_state.get("main_navigation") not in PAGES:
+    st.session_state.main_navigation = "Home"
+
+with st.container(key="canopy_nav"):
+    left, right = st.columns([1.05, 3.15], vertical_alignment="center")
+    with left:
+        brand()
+    with right:
+        page = st.radio("Navigation", list(PAGES),
+                        key="main_navigation", horizontal=True,
+                        label_visibility="collapsed")
+
+if page != "Home":
+    label, title, description = HEADINGS[page]
+    st.markdown(
+        f'<header class="editorial-page-header"><p class="eyebrow">{label}</p>'
+        f'<h1>{title}</h1><p class="editorial-intro">{description}</p></header>',
+        unsafe_allow_html=True,
     )
 
-    c3.metric(
-        "Priority Candidates",
-        summary["priority_hotspots"]
-    )
+# The dynamic explorer remains available even if an archive is missing.
+if page not in ("Home", "Explore") and not (ROOT / "database" / "forestwatch.db").is_file():
+    st.error("The archived research database is unavailable. Global Explorer can still be used.")
+    st.button("Open Global Explorer", on_click=navigate, args=("Explore",))
+    st.stop()
 
-    c4.metric(
-        "Priority Candidate Area",
-        f"{summary['priority_area_ha']:.2f} ha"
-    )
-
-    st.divider()
-
-    image = OUTPUTS / "day1_satellite_comparison.png"
-
-    if image.exists():
-        st.image(
-            str(image),
-            caption="Sentinel-2 satellite comparison",
-            width="stretch"
-        )
-    else:
-        st.warning("Satellite comparison image missing.")
-
-    st.info(
-        "The complete overview module will be "
-        "implemented in the next development step."
-    )
-
-# Load the selected dashboard module
-
-module = importlib.import_module(PAGES[page])
-
-if callable(getattr(module, "render", None)):
+try:
+    module = importlib.import_module(PAGES[page])
     module.render()
-
-elif page == "Overview":
-    temporary_overview()
-
-else:
-    st.subheader(page)
-
-    st.info(
-        "This dashboard section is currently "
-        "under development."
-    )
-
-# Footer
+except Exception:
+    logging.getLogger(__name__).exception("Dashboard page failed: %s", page)
+    st.error("This page could not load. Try refreshing or choose a different page. "
+             "If the problem persists, check the deployment logs.")
 
 st.markdown(
-    """
-    <div class="forest-footer">
-        ForestWatch-AI | Satellite Intelligence
-        & Environmental Monitoring<br>
-        Sentinel-2 · PyTorch · SQLite · Streamlit
-        <br>
-        Research prototype — Independent validation pending
-    </div>
-    """,
-    unsafe_allow_html=True
+    '<div class="canopy-footer"><span>canopy. &nbsp;·&nbsp; ForestWatch-AI</span>'
+    '<span>Research prototype · Not independently validated</span></div>',
+    unsafe_allow_html=True,
 )
-

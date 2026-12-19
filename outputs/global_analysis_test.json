@@ -1,0 +1,265 @@
+{
+    "location": "Munnar region, Kerala, India",
+    "bbox": [
+        77.0,
+        10.04,
+        77.05,
+        10.09
+    ],
+    "baseline_window": [
+        "2019-01-01",
+        "2019-01-31"
+    ],
+    "recent_window": [
+        "2026-01-01",
+        "2026-01-31"
+    ],
+    "statistics": {
+        "total_area_km2": 30.31148551765442,
+        "comparable_area_km2": 30.199331504092918,
+        "comparable_percentage": 99.62999499481417,
+        "mean_ndvi_before": 0.7832558751106262,
+        "mean_ndvi_after": 0.7731526494026184,
+        "mean_ndvi_change": -0.01010314654558897,
+        "vegetation_loss_ha": 126.20966578628645,
+        "vegetation_gain_ha": 164.47045057163126,
+        "stable_area_ha": 2729.2530340513745,
+        "candidate_loss_ha": 15.37875323637072,
+        "hotspot_count": 29,
+        "independently_confirmed": false
+    },
+    "hotspots": [
+        {
+            "hotspot_id": 9,
+            "latitude": 10.071586705790876,
+            "longitude": 77.0209032971712,
+            "pixels": 211,
+            "area_ha": 2.4397264422956852,
+            "mean_ndvi_change": -0.3752610385417938
+        },
+        {
+            "hotspot_id": 16,
+            "latitude": 10.059064857219827,
+            "longitude": 77.02623147898707,
+            "pixels": 145,
+            "area_ha": 1.6766526133047417,
+            "mean_ndvi_change": -0.45380154252052307
+        },
+        {
+            "hotspot_id": 12,
+            "latitude": 10.062044836956522,
+            "longitude": 77.00996836786685,
+            "pixels": 92,
+            "area_ha": 1.0637976139519363,
+            "mean_ndvi_change": -0.43988093733787537
+        },
+        {
+            "hotspot_id": 13,
+            "latitude": 10.061429205560064,
+            "longitude": 77.01153548599838,
+            "pixels": 77,
+            "area_ha": 0.8903540042232722,
+            "mean_ndvi_change": -0.4413045346736908
+        },
+        {
+            "hotspot_id": 25,
+            "latitude": 10.045827251233552,
+            "longitude": 77.04042454769737,
+            "pixels": 76,
+            "area_ha": 0.87883229048457,
+            "mean_ndvi_change": -0.35759833455085754
+        },
+        {
+            "hotspot_id": 2,
+            "latitude": 10.088629168610074,
+            "longitude": 77.0472313724347,
+            "pixels": 67,
+            "area_ha": 0.7746599664231762,
+            "mean_ndvi_change": -0.404969185590744
+        },
+        {
+            "hotspot_id": 17,
+            "latitude": 10.058707682291667,
+            "longitude": 77.02439778645834,
+            "pixels": 60,
+            "area_ha": 0.6937880355518311,
+            "mean_ndvi_change": -0.4672022759914398
+        },
+        {
+            "hotspot_id": 21,
+            "latitude": 10.056380994073276,
+            "longitude": 77.02954606681034,
+            "pixels": 58,
+            "area_ha": 0.6706664726715534,
+            "mean_ndvi_change": -0.37540191411972046
+        },
+        {
+            "hotspot_id": 22,
+            "latitude": 10.056261574074073,
+            "longitude": 77.02661675347223,
+            "pixels": 54,
+            "area_ha": 0.6244138372903689,
+            "mean_ndvi_change": -0.3802253007888794
+        },
+        {
+            "hotspot_id": 15,
+            "latitude": 10.060413773148147,
+            "longitude": 77.00229130497685,
+            "pixels": 54,
+            "area_ha": 0.6244060192715377,
+            "mean_ndvi_change": -0.36880382895469666
+        },
+        {
+            "hotspot_id": 29,
+            "latitude": 10.040563151041665,
+            "longitude": 77.022587890625,
+            "pixels": 45,
+            "area_ha": 0.5203694719381631,
+            "mean_ndvi_change": -0.36262521147727966
+        },
+        {
+            "hotspot_id": 6,
+            "latitude": 10.076740325218022,
+            "longitude": 77.03079464934594,
+            "pixels": 43,
+            "area_ha": 0.49718769713882355,
+            "mean_ndvi_change": -0.3942509889602661
+        },
+        {
+            "hotspot_id": 10,
+            "latitude": 10.070133056640625,
+            "longitude": 77.04207153320313,
+            "pixels": 32,
+            "area_ha": 0.37000752988420427,
+            "mean_ndvi_change": -0.32398414611816406
+        },
+        {
+            "hotspot_id": 28,
+            "latitude": 10.040602213541666,
+            "longitude": 77.02398763020834,
+            "pixels": 30,
+            "area_ha": 0.34691294049937277,
+            "mean_ndvi_change": -0.42952296137809753
+        },
+        {
+            "hotspot_id": 26,
+            "latitude": 10.0430517578125,
+            "longitude": 77.0259033203125,
+            "pixels": 28,
+            "area_ha": 0.3237830235440284,
+            "mean_ndvi_change": -0.3170877993106842
+        },
+        {
+            "hotspot_id": 7,
+            "latitude": 10.076844308035714,
+            "longitude": 77.04024135044642,
+            "pixels": 28,
+            "area_ha": 0.3237500266674906,
+            "mean_ndvi_change": -0.3656482994556427
+        },
+        {
+            "hotspot_id": 3,
+            "latitude": 10.08657298900463,
+            "longitude": 77.0010181568287,
+            "pixels": 27,
+            "area_ha": 0.3121783457158133,
+            "mean_ndvi_change": -0.3697269558906555
+        },
+        {
+            "hotspot_id": 1,
+            "latitude": 10.089705222800927,
+            "longitude": 77.03750180844908,
+            "pixels": 27,
+            "area_ha": 0.3121753882681951,
+            "mean_ndvi_change": -0.48820140957832336
+        },
+        {
+            "hotspot_id": 23,
+            "latitude": 10.050237630208333,
+            "longitude": 77.00445265997024,
+            "pixels": 21,
+            "area_ha": 0.2428320120587945,
+            "mean_ndvi_change": -0.2752358019351959
+        },
+        {
+            "hotspot_id": 18,
+            "latitude": 10.058566313244047,
+            "longitude": 77.0278064546131,
+            "pixels": 21,
+            "area_ha": 0.24282591596152633,
+            "mean_ndvi_change": -0.33263877034187317
+        },
+        {
+            "hotspot_id": 11,
+            "latitude": 10.069499162946428,
+            "longitude": 77.00857747395833,
+            "pixels": 21,
+            "area_ha": 0.24281790616214274,
+            "mean_ndvi_change": -0.3074806332588196
+        },
+        {
+            "hotspot_id": 4,
+            "latitude": 10.084924747242647,
+            "longitude": 77.03775562959558,
+            "pixels": 17,
+            "area_ha": 0.19655771583337336,
+            "mean_ndvi_change": -0.3268127143383026
+        },
+        {
+            "hotspot_id": 24,
+            "latitude": 10.046854248046873,
+            "longitude": 77.04264526367187,
+            "pixels": 16,
+            "area_ha": 0.18501675204318016,
+            "mean_ndvi_change": -0.2903684973716736
+        },
+        {
+            "hotspot_id": 20,
+            "latitude": 10.058231201171875,
+            "longitude": 77.01727294921875,
+            "pixels": 16,
+            "area_ha": 0.18501040863972157,
+            "mean_ndvi_change": -0.35116422176361084
+        },
+        {
+            "hotspot_id": 5,
+            "latitude": 10.07846958705357,
+            "longitude": 77.03111746651786,
+            "pixels": 14,
+            "area_ha": 0.16187421844135969,
+            "mean_ndvi_change": -0.4598540961742401
+        },
+        {
+            "hotspot_id": 27,
+            "latitude": 10.042279897836538,
+            "longitude": 77.04801307091346,
+            "pixels": 13,
+            "area_ha": 0.15032818168886006,
+            "mean_ndvi_change": -0.30161967873573303
+        },
+        {
+            "hotspot_id": 14,
+            "latitude": 10.061375450721153,
+            "longitude": 77.01067833533654,
+            "pixels": 13,
+            "area_ha": 0.15031953158043326,
+            "mean_ndvi_change": -0.30497995018959045
+        },
+        {
+            "hotspot_id": 8,
+            "latitude": 10.072703575721153,
+            "longitude": 77.02716721754807,
+            "pixels": 13,
+            "area_ha": 0.15031439234446733,
+            "mean_ndvi_change": -0.2767418920993805
+        },
+        {
+            "hotspot_id": 19,
+            "latitude": 10.058683416193182,
+            "longitude": 77.02852006392045,
+            "pixels": 11,
+            "area_ha": 0.12719448249209672,
+            "mean_ndvi_change": -0.32217904925346375
+        }
+    ]
+}

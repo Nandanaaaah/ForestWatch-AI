@@ -58,3 +58,8 @@ Thumbs.db
 # Exclude temporary tests
 /outputs/smoke_test/
 /outputs/day1_test.png
+# Private API credentials
+.streamlit/secrets.toml
+.env
+
+/data/global_cache/
