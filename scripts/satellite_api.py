@@ -20,6 +20,10 @@ PROCESS_URL = (
 )
 
 
+class SatelliteAPIError(RuntimeError):
+    """Safe, user-facing Copernicus request error."""
+
+
 def load_credentials():
 
     import os
@@ -27,29 +31,25 @@ def load_credentials():
     client_id = os.getenv("COPERNICUS_CLIENT_ID")
     client_secret = os.getenv("COPERNICUS_CLIENT_SECRET")
 
-    if client_id and client_secret:
-        return client_id, client_secret
+    if client_id and client_secret and client_id.strip() and client_secret.strip():
+        return client_id.strip(), client_secret.strip()
 
     secrets_path = ROOT / ".streamlit" / "secrets.toml"
 
-    if secrets_path.exists():
-
-        with open(secrets_path, "rb") as file:
-            config = tomllib.load(file)
-
-        credentials = config["copernicus"]
-
-    else:
-
-        import streamlit as st
-
-        credentials = st.secrets["copernicus"]
-
-    client_id = credentials["client_id"].strip()
-    client_secret = credentials["client_secret"].strip()
+    try:
+        if secrets_path.exists():
+            with open(secrets_path, "rb") as file:
+                credentials = tomllib.load(file)["copernicus"]
+        else:
+            import streamlit as st
+            credentials = st.secrets["copernicus"]
+        client_id = str(credentials["client_id"]).strip()
+        client_secret = str(credentials["client_secret"]).strip()
+    except (OSError, KeyError, ValueError, TypeError):
+        raise SatelliteAPIError("Copernicus credentials are not configured. Ask the site administrator to check the secrets configuration.") from None
 
     if not client_id or not client_secret:
-        raise ValueError("Copernicus credentials are missing.")
+        raise SatelliteAPIError("Copernicus credentials are incomplete.")
 
     return client_id, client_secret
 
@@ -69,14 +69,12 @@ def get_access_token():
     )
 
     if response.status_code != 200:
-        raise RuntimeError(
-            f"Authentication failed: HTTP {response.status_code}"
-        )
+        raise SatelliteAPIError(f"Copernicus authentication failed (HTTP {response.status_code}). Check the credentials or try again later.")
 
     result = response.json()
 
     if "access_token" not in result:
-        raise RuntimeError("No access token received.")
+        raise SatelliteAPIError("Copernicus did not return an access token.")
 
     return result["access_token"]
 
@@ -112,4 +110,5 @@ def test_connection():
 
 if __name__ == "__main__":
     test_connection()
+
 

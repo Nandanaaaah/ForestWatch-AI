@@ -1,236 +1,97 @@
+"""Canopy — the ForestWatch-AI satellite vegetation monitoring application."""
 
-"""
-ForestWatch-AI
-Canopy Monitor - Global Vegetation Intelligence
-"""
-
-import sys
-import sqlite3
 import importlib
+import logging
+import sys
 from pathlib import Path
 
 import streamlit as st
 
 ROOT = Path(__file__).resolve().parent
-SCRIPTS = ROOT / "scripts"
-OUTPUTS = ROOT / "outputs"
-DATABASE = ROOT / "database" / "forestwatch.db"
+sys.path.insert(0, str(ROOT / "scripts"))
 CSS_FILE = ROOT / "dashboard" / "assets" / "style.css"
 
-sys.path.insert(0, str(SCRIPTS))
-
 st.set_page_config(
-    page_title="Canopy Monitor | ForestWatch-AI",
+    page_title="Canopy | ForestWatch-AI",
     page_icon="🌿",
     layout="wide",
-    initial_sidebar_state="collapsed"
+    initial_sidebar_state="collapsed",
 )
-
-# Shared website styling
-
-if CSS_FILE.exists():
-
-    st.markdown(
-        f"<style>{CSS_FILE.read_text(encoding='utf-8-sig')}</style>",
-        unsafe_allow_html=True
-    )
-
-
-# Navigation configuration
+if CSS_FILE.is_file():
+    st.markdown(f"<style>{CSS_FILE.read_text(encoding='utf-8-sig')}</style>",
+                unsafe_allow_html=True)
 
 PAGES = {
-    "Overview": "dashboard.overview",
-    "Global Explorer": "dashboard.global_explorer",
-    "Satellite Imagery": "dashboard.satellite",
-    "Hotspot Explorer": "dashboard.hotspots",
-    "AI & Analytics": "dashboard.analytics",
-    "Reports & Downloads": "dashboard.reports"
+    "Home": "dashboard.overview",
+    "Explore": "dashboard.global_explorer",
+    "Imagery": "dashboard.satellite",
+    "Hotspots": "dashboard.hotspots",
+    "Analytics": "dashboard.analytics",
+    "Reports": "dashboard.reports",
 }
-
-
-# Website identity
-
-st.markdown(
-    """
-    <div class="editorial-brand">
-        <div class="editorial-wordmark">
-            canopy.
-        </div>
-        <div class="editorial-tagline">
-            EARTH OBSERVATION & VEGETATION INTELLIGENCE
-        </div>
-    </div>
-    """,
-    unsafe_allow_html=True
-)
-
-
-# Horizontal navigation
-
-page = st.radio(
-    "Website navigation",
-    options=list(PAGES.keys()),
-    horizontal=True,
-    label_visibility="collapsed",
-    key="main_navigation"
-)
-
-st.divider()
-
-
-# Page-specific editorial headings
 
 HEADINGS = {
-    "Overview": (
-        "01 / THE CHANGING EARTH",
-        "A closer look at our planet.",
-        "Satellite observations, environmental change "
-        "and the intelligence behind forest monitoring."
-    ),
-    "Global Explorer": (
-        "02 / GLOBAL OBSERVATION",
-        "Explore a world in transition.",
-        "Choose a location and investigate vegetation "
-        "change using real Sentinel-2 observations."
-    ),
-    "Satellite Imagery": (
-        "03 / SATELLITE ARCHIVE",
-        "Earth, observed from above.",
-        "Explore the original Rondônia, Brazil "
-        "satellite observations from 2019 to 2026."
-    ),
-    "Hotspot Explorer": (
-        "04 / GEOGRAPHIC INTELLIGENCE",
-        "Where the landscape changes.",
-        "Investigate candidate vegetation-loss hotspots "
-        "from our original Brazil case study."
-    ),
-    "AI & Analytics": (
-        "05 / RESEARCH & INTELLIGENCE",
-        "The science behind the signals.",
-        "Explore model evaluation, vegetation statistics "
-        "and the limitations of our Brazil research."
-    ),
-    "Reports & Downloads": (
-        "06 / OPEN RESEARCH",
-        "Evidence worth exploring.",
-        "Access datasets, visualizations and reports "
-        "from the original ForestWatch-AI study."
-    )
+    "Explore": ("Global explorer", "Explore a world in transition.",
+                "Select a location and compare real Sentinel-2 observations."),
+    "Imagery": ("Research archive", "Earth, observed from above.",
+                "Compare the original satellite imagery and vegetation indices from Rondônia, Brazil."),
+    "Hotspots": ("Research archive", "Where the landscape changes.",
+                 "Investigate vegetation-change candidates from the Rondônia case study."),
+    "Analytics": ("Research archive", "The science behind the signals.",
+                  "Understand the methods, U-Net evaluation and uncertainty of the Brazil study."),
+    "Reports": ("Research archive", "Research you can explore.",
+                "Download the original scientific reports, maps and geographic data."),
 }
 
-eyebrow, heading, description = HEADINGS[page]
 
-st.markdown(
-    f"""
-    <div class="editorial-page-header">
-        <div class="editorial-eyebrow">
-            {eyebrow}
-        </div>
-        <h1>{heading}</h1>
-        <p>{description}</p>
-    </div>
-    """,
-    unsafe_allow_html=True
-)
+def navigate(page):
+    st.session_state.main_navigation = page
 
 
-# Database verification for existing research pages
-
-if page != "Global Explorer":
-
-    if not DATABASE.exists():
-
-        st.error("Research database is missing.")
-        st.code("python scripts/build_database.py")
-        st.stop()
-
-    from backend import get_dashboard_summary
-
-    @st.cache_data(ttl=300)
-    def load_summary():
-        return get_dashboard_summary()
-
-    try:
-
-        summary = load_summary()
-
-    except (sqlite3.Error, OSError, ValueError, KeyError) as error:
-
-        st.error(f"Unable to load research database: {error}")
-        st.stop()
-
-    st.caption(
-        "RESEARCH ARCHIVE / "
-        "Rondônia, Brazil / 2019–2026"
+def brand():
+    st.markdown(
+        '<div class="canopy-brand"><span class="canopy-wordmark">canopy.</span>'
+        '<span class="canopy-brand-text">ForestWatch-AI</span></div>',
+        unsafe_allow_html=True,
     )
 
 
-# Scientific transparency
+if st.session_state.get("main_navigation") not in PAGES:
+    st.session_state.main_navigation = "Home"
 
-st.markdown(
-    """
-    <div class="forest-warning">
-        <b>Research notice.</b>
-        Vegetation-change candidates are not
-        independently confirmed deforestation.
-    </div>
-    """,
-    unsafe_allow_html=True
-)
+with st.container(key="canopy_nav"):
+    left, right = st.columns([1.05, 3.15], vertical_alignment="center")
+    with left:
+        brand()
+    with right:
+        page = st.radio("Navigation", list(PAGES),
+                        key="main_navigation", horizontal=True,
+                        label_visibility="collapsed")
 
+if page != "Home":
+    label, title, description = HEADINGS[page]
+    st.markdown(
+        f'<header class="editorial-page-header"><p class="eyebrow">{label}</p>'
+        f'<h1>{title}</h1><p class="editorial-intro">{description}</p></header>',
+        unsafe_allow_html=True,
+    )
 
-# Render selected page
+# The dynamic explorer remains available even if an archive is missing.
+if page not in ("Home", "Explore") and not (ROOT / "database" / "forestwatch.db").is_file():
+    st.error("The archived research database is unavailable. Global Explorer can still be used.")
+    st.button("Open Global Explorer", on_click=navigate, args=("Explore",))
+    st.stop()
 
 try:
-
     module = importlib.import_module(PAGES[page])
-
-    if callable(getattr(module, "render", None)):
-
-        module.render()
-
-    else:
-
-        st.warning("This section is under development.")
-
-except Exception as error:
-
-    st.error(f"Unable to load this section: {error}")
-
-
-# Shared website footer
-
-st.divider()
+    module.render()
+except Exception:
+    logging.getLogger(__name__).exception("Dashboard page failed: %s", page)
+    st.error("This page could not load. Try refreshing or choose a different page. "
+             "If the problem persists, check the deployment logs.")
 
 st.markdown(
-    """
-    <div class="editorial-footer">
-
-        <div class="editorial-footer-brand">
-            canopy.
-        </div>
-
-        <p>
-            Observing Earth. Understanding change.
-        </p>
-
-        <p>
-            An independent environmental monitoring
-            research project by ForestWatch-AI.
-        </p>
-
-        <p>
-            Copernicus Sentinel-2 |
-            Python | Streamlit
-        </p>
-
-        <small>
-            Research prototype.
-            Independent scientific validation pending.
-        </small>
-
-    </div>
-    """,
-    unsafe_allow_html=True
+    '<div class="canopy-footer"><span>canopy. &nbsp;·&nbsp; ForestWatch-AI</span>'
+    '<span>Research prototype · Not independently validated</span></div>',
+    unsafe_allow_html=True,
 )

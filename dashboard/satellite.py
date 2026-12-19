@@ -40,13 +40,7 @@ def render():
 
     summary = get_dashboard_summary()
 
-    st.subheader("Satellite Imagery Explorer")
 
-    st.write(
-        "Explore historical satellite observations, "
-        "vegetation health and spatial changes "
-        "across the selected study area."
-    )
 
     c1, c2, c3, c4 = st.columns(4)
 
@@ -69,7 +63,7 @@ def render():
 
     with tabs[0]:
 
-        st.markdown("### Historical Satellite Comparison")
+        st.markdown("### Historical observations")
 
         st.caption(
             "29 August 2019 vs 28 September 2026"
@@ -99,7 +93,7 @@ def render():
 
     with tabs[1]:
 
-        st.markdown("### Vegetation Health Analysis")
+        st.markdown("### Vegetation index")
 
         st.write(
             "The Normalized Difference Vegetation Index "
@@ -194,7 +188,7 @@ def render():
 
     with tabs[3]:
 
-        st.markdown("### Cloud and Invalid Pixel Masking")
+        st.markdown("### Cloud and invalid-pixel masking")
 
         st.write(
             "Sentinel-2 Scene Classification data "
@@ -239,7 +233,7 @@ def render():
 
     with tabs[4]:
 
-        st.markdown("### Deep Learning Predictions")
+        st.markdown("### U-Net predictions")
 
         c1, c2, c3 = st.columns(3)
 
@@ -272,3 +266,4 @@ def render():
             "weak labels. AI-only predictions require "
             "additional independent investigation."
         )
+

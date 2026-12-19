@@ -53,7 +53,9 @@ def calculate_ndvi(data):
         where=valid
     )
 
-    return np.clip(ndvi, -1, 1)
+    # Out-of-range values are not physical NDVI; exclude instead of clipping.
+    ndvi[(ndvi < -1) | (ndvi > 1)] = np.nan
+    return ndvi
 
 
 def calculate_pixel_areas(profile):
@@ -77,8 +79,8 @@ def calculate_pixel_areas(profile):
 
     for row in range(height):
 
-        west, north = transform * (0, row)
-        east, south = transform * (1, row + 1)
+        west, north = transform @ (0, row)
+        east, south = transform @ (1, row + 1)
 
         area, _ = geod.polygon_area_perimeter(
             [west, east, east, west],
@@ -176,7 +178,7 @@ def analyze_change(
         row = rows.mean() + region[0].start
         col = cols.mean() + region[1].start
 
-        lon, lat = transform * (
+        lon, lat = transform @ (
             col + 0.5,
             row + 0.5
         )
@@ -456,3 +458,4 @@ def test_analysis():
 
 if __name__ == "__main__":
     test_analysis()
+

@@ -10,6 +10,7 @@ import pandas as pd
 import streamlit as st
 
 from streamlit_folium import st_folium
+from dashboard.map_assets import bundle_map
 
 from backend import (
     get_hotspots,
@@ -25,9 +26,9 @@ CATEGORY_LABELS = {
 }
 
 CATEGORY_COLORS = {
-    "both_methods": "#EF4444",
-    "ai_only": "#F59E0B",
-    "ndvi_only": "#3B82F6"
+    "both_methods": "#AD4D37",
+    "ai_only": "#B17840",
+    "ndvi_only": "#6E8B99"
 }
 
 AOI_BOUNDS = [
@@ -100,7 +101,7 @@ def create_map(geojson_data):
 
     folium.Rectangle(
         bounds=AOI_BOUNDS,
-        color="#52C98B",
+        color="#416443",
         weight=2,
         fill=False,
         dash_array="8",
@@ -190,18 +191,12 @@ def create_map(geojson_data):
 
     hotspot_map.fit_bounds(AOI_BOUNDS)
 
-    return hotspot_map
+    return bundle_map(hotspot_map)
 
 
 def render():
 
-    st.subheader("Geographic Hotspot Explorer")
 
-    st.write(
-        "Explore vegetation-change candidates "
-        "identified through NDVI analysis and "
-        "U-Net predictions."
-    )
 
     # Category statistics
 
@@ -464,3 +459,4 @@ def render():
             file_name="forestwatch_filtered_hotspots.geojson",
             mime="application/geo+json"
         )
+

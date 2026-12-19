@@ -17,7 +17,7 @@ import matplotlib
 matplotlib.use("Agg")
 import matplotlib.pyplot as plt
 
-from satellite_api import get_access_token, PROCESS_URL
+from satellite_api import get_access_token, PROCESS_URL, SatelliteAPIError
 
 
 ROOT = Path(__file__).resolve().parent.parent
@@ -144,11 +144,11 @@ def fetch_satellite(
     )
 
     if response.status_code != 200:
-        raise RuntimeError(
-            f"Satellite request failed: "
-            f"HTTP {response.status_code}\n"
-            f"{response.text[:500]}"
-        )
+        if response.status_code == 429:
+            raise SatelliteAPIError("Copernicus request limit reached. Wait for the quota or rate limit to reset.")
+        if response.status_code in (401, 403):
+            raise SatelliteAPIError("Copernicus did not authorize the satellite request. Check account access and credentials.")
+        raise SatelliteAPIError(f"Satellite service returned HTTP {response.status_code}. Try a different observation window or retry later.")
 
     with MemoryFile(response.content) as memory:
         with memory.open() as dataset:
@@ -158,6 +158,8 @@ def fetch_satellite(
                     "Expected six satellite bands."
                 )
 
+            if dataset.width != width or dataset.height != height:
+                raise SatelliteAPIError("Unexpected satellite image dimensions.")
             data = dataset.read()
             profile = dataset.profile.copy()
 
@@ -285,3 +287,4 @@ def test_download():
 
 if __name__ == "__main__":
     test_download()
+
