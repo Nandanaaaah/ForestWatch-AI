@@ -288,7 +288,7 @@ def render():
 
     st.divider()
 
-    st.markdown("### Research package")
+    st.subheader("Research package")
 
     st.write(
         "Download all available reports, geographic "
@@ -318,7 +318,7 @@ def render():
 
     st.divider()
 
-    st.markdown("### Individual files")
+    st.subheader("Individual files")
 
     for group, reports in REPORT_GROUPS.items():
 
