@@ -17,11 +17,11 @@ Activate your virtual environment before installing dependencies (in Windows Pow
 
 ### Live Global Explorer
 
-Copy `.streamlit/secrets.example.toml` to `.streamlit/secrets.toml` and fill in your own Copernicus Data Space OAuth client credentials and private research access password. **Never commit the actual secrets file.** It is excluded in `.gitignore`.
+Copy `.streamlit/secrets.example.toml` to `.streamlit/secrets.toml` and fill in your own Copernicus Data Space OAuth client credentials. **Never commit the actual secrets file.** For Streamlit Community Cloud, enter the same TOML values in the app's private Secrets settings. No visitor password is required; the old `[global_explorer]` password is ignored.
 
-For a Streamlit Community Cloud deployment, configure the same TOML values in the app's private Secrets settings, not in GitHub. The research archive works without secrets. The live explorer is locked unless a research password is configured. A configured password protects the free API quota; this is not a full account-management or authentication system. Avoid enabling public unrestricted satellite requests.
+Public comparisons are limited to 10 new attempts per UTC day across the running deployment and 3 per browser session, with one new analysis at a time and a 20-second cooldown. Each comparison uses two Process API requests plus authentication; failed attempts count toward the allowance. Identical comparisons are cached for up to 24 hours (up to 12 results, subject to eviction and restart). The shared SQLite budget persists on the same writable filesystem; a deployment replacement can reset it, and the provider's own quotas remain authoritative. This is a best-effort usage guard, not a billing guarantee or identity-based rate limit. If the credential or usage store is unavailable, the explorer pauses new analysis and the published archive remains accessible.
 
-Choose a location (case-insensitive, state/country optional), draw a small rectangle or enter coordinates, select two non-overlapping periods of at most 90 days, then unlock and run the analysis. Results include true-colour imagery, NDVI, greenness change, candidate-cluster centroids and JSON/CSV/GeoJSON downloads. Request limits and satellite data availability depend on the provider's free tier; no paid services are required by the application.
+Choose a location (state/country optional), draw a small rectangle or enter coordinates, choose two non-overlapping observation periods, and run the comparison. Results include true-colour imagery, NDVI, changes, candidate-cluster centroids and JSON/CSV/GeoJSON downloads. No paid services are required by the application itself.
 
 ## Science and scope
 
@@ -50,4 +50,4 @@ Homepage photograph: [Aerial View of Amazon River Bend with Lush Rainforest](htt
 
 The dashboard bundles Leaflet 1.9.4, Leaflet.draw 1.0.2 and jQuery Slim 3.7.1 so that map controls and candidate geometry do not depend on public JavaScript CDNs. Their respective licenses are in `dashboard/assets/map/`. Base-map tiles still require internet access and provider availability. Manual geographic coordinate selection is available as a fallback.
 
-[Homepage preview (desktop browser screenshot)](docs/homepage-preview.png)
+The original design preview is retained in the repository history.

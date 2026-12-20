@@ -31,16 +31,16 @@ PAGES = {
 }
 
 HEADINGS = {
-    "Explore": ("Global explorer", "Explore a world in transition.",
-                "Select a location and compare real Sentinel-2 observations."),
-    "Imagery": ("Research archive", "Earth, observed from above.",
-                "Compare the original satellite imagery and vegetation indices from Rondônia, Brazil."),
-    "Hotspots": ("Research archive", "Where the landscape changes.",
-                 "Investigate vegetation-change candidates from the Rondônia case study."),
-    "Analytics": ("Research archive", "The science behind the signals.",
-                  "Understand the methods, U-Net evaluation and uncertainty of the Brazil study."),
-    "Reports": ("Research archive", "Research you can explore.",
-                "Download the original scientific reports, maps and geographic data."),
+    "Explore": ("Explore", "Compare satellite observations",
+                "Select an area anywhere on Earth and compare Sentinel-2 vegetation measurements."),
+    "Imagery": ("Rondônia, Brazil · 2019–2026", "Satellite imagery",
+                "Inspect the original observations, vegetation indices and change maps."),
+    "Hotspots": ("Rondônia, Brazil · 2019–2026", "Candidate hotspots",
+                 "Filter and inspect geographic clusters of potential vegetation change."),
+    "Analytics": ("Rondônia, Brazil · 2019–2026", "Research analytics",
+                  "Evaluate the U-Net, NDVI measurements and the reliability of candidate detections."),
+    "Reports": ("Rondônia, Brazil · 2019–2026", "Research downloads",
+                "Download the study's reports, maps and geographic data."),
 }
 
 
@@ -50,8 +50,8 @@ def navigate(page):
 
 def brand():
     st.markdown(
-        '<div class="canopy-brand"><span class="canopy-wordmark">canopy.</span>'
-        '<span class="canopy-brand-text">ForestWatch-AI</span></div>',
+        '<div class="canopy-brand"><span class="canopy-wordmark">canopy<span class="brand-dot">.</span></span>'
+        '<span class="canopy-brand-text">FORESTWATCH-AI</span></div>',
         unsafe_allow_html=True,
     )
 
@@ -60,7 +60,7 @@ if st.session_state.get("main_navigation") not in PAGES:
     st.session_state.main_navigation = "Home"
 
 with st.container(key="canopy_nav"):
-    left, right = st.columns([1.05, 3.15], vertical_alignment="center")
+    left, right = st.columns([1.1, 3.2], vertical_alignment="center")
     with left:
         brand()
     with right:
@@ -92,6 +92,6 @@ except Exception:
 
 st.markdown(
     '<div class="canopy-footer"><span>canopy. &nbsp;·&nbsp; ForestWatch-AI</span>'
-    '<span>Research prototype · Not independently validated</span></div>',
+    '<span>Vegetation monitoring research · Independent validation pending</span></div>',
     unsafe_allow_html=True,
 )

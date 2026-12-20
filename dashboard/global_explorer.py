@@ -1,10 +1,8 @@
 """Live Sentinel-2 explorer. Archive U-Net scores are not used here."""
 
-import hashlib
-import hmac
 import json
 import logging
-import os
+import sqlite3
 import threading
 import time
 from datetime import date
@@ -22,7 +20,9 @@ from pyproj import Geod
 from streamlit_folium import st_folium
 
 from global_analysis import run_global_analysis
-from satellite_api import SatelliteAPIError
+from satellite_api import SatelliteAPIError, load_credentials
+from analysis_quota import (DAILY_LIMIT, SESSION_LIMIT, COOLDOWN_SECONDS,
+                            QuotaExceeded, remaining, reserve, utc_day)
 from dashboard.map_assets import bundle_map
 
 DEFAULT_BBOX = [77.00, 10.04, 77.05, 10.09]
@@ -113,9 +113,9 @@ def bbox_area(bbox):
 
 
 def render_location_search():
-    st.subheader("Find a place")
+    st.subheader("Location")
     with st.form("global_location_search"):
-        query = st.text_input("Place name", placeholder="e.g. wayanad, munnar, amazon")
+        query = st.text_input("Place name", placeholder="Search any place…", max_chars=100)
         submitted = st.form_submit_button("Search", width="stretch")
     if submitted:
         normalized = normalize_query(query)
@@ -146,7 +146,7 @@ def render_location_search():
                 st.rerun()
             except (ValueError, KeyError) as exc:
                 st.warning(str(exc))
-    st.caption("Search is case-insensitive; state and country are optional. Location data: © OpenStreetMap contributors.")
+    st.caption("Search by place name. © OpenStreetMap contributors.")
 
 
 def render_coordinates():
@@ -169,8 +169,8 @@ def render_coordinates():
 
 
 def render_map():
-    st.subheader("Select your study area")
-    st.caption("Pan or zoom, then choose the rectangle tool to mark a small area.")
+    st.subheader("Study area")
+    st.caption("Draw a rectangle on the map, or enter coordinates.")
     w, s, e, n = st.session_state.global_bbox
     m = folium.Map(location=[(s+n)/2, (w+e)/2], zoom_start=12,
                    tiles="OpenStreetMap", control_scale=True)
@@ -188,7 +188,7 @@ def render_map():
     draw.add_to(m)
     folium.LayerControl().add_to(m)
     m.fit_bounds([[s, w], [n, e]], max_zoom=14)
-    map_data = st_folium(m, height=465, use_container_width=True,
+    map_data = st_folium(m, height=655, use_container_width=True,
                          returned_objects=["last_active_drawing"],
                          key=f"global_selection_map_{st.session_state.global_map_version}") or {}
     drawing = map_data.get("last_active_drawing")
@@ -205,9 +205,8 @@ def render_map():
                     st.rerun()
             except (ValueError, KeyError, TypeError, IndexError) as exc:
                 st.warning(f"Selection not applied: {exc}")
-    st.write(f"**Selected region:** {st.session_state.global_location}")
-    st.caption(f"Approximate area: {bbox_area(st.session_state.global_bbox):,.2f} km². "
-               "Basemap imagery is for navigation, not historical comparison.")
+    st.markdown(f"**Selected region:** {st.session_state.global_location}")
+    st.caption(f"{bbox_area(st.session_state.global_bbox):,.2f} km² · Basemap is contextual, not historical imagery.")
     render_coordinates()
     if st.button("Reset to Munnar"):
         set_area(DEFAULT_BBOX, "Munnar, Kerala, India")
@@ -215,7 +214,7 @@ def render_map():
 
 
 def render_dates():
-    st.subheader("Observation periods")
+    st.subheader("Observation dates")
     today = date.today()
     recent_year = today.year if today >= date(today.year, 2, 1) else today.year - 1
     left, right = st.columns(2)
@@ -229,7 +228,7 @@ def render_dates():
                                      min_value=date(2017, 1, 1), max_value=today, key="recent_start")
         recent_end = st.date_input("Recent end", date(recent_year, 1, 31),
                                    min_value=date(2017, 1, 1), max_value=today, key="recent_end")
-    st.caption("Use comparable seasons where possible. Each window can cover at most 90 days; imagery may be mosaicked from multiple dates.")
+    st.caption("Choose similar seasons. Each period may span up to 90 days and combine multiple acquisitions.")
     return start, end, recent_start, recent_end
 
 
@@ -242,49 +241,62 @@ def validate_selection(bbox, dates):
         raise ValueError("Observation windows must be 90 days or less.")
 
 
-def access_allowed():
-    password = os.getenv("GLOBAL_EXPLORER_PASSWORD", "").strip()
-    if not password:
-        try:
-            password = str(st.secrets["global_explorer"]["password"]).strip()
-        except (KeyError, FileNotFoundError):
-            pass
-    if not password:
-        st.info("Live analysis is not configured on this deployment. Its administrator must add a research access password and Copernicus credentials.")
-        return False
-    # Retain authorization within the current browser session only. Never save the password.
-    fingerprint = hashlib.sha256(password.encode("utf-8")).hexdigest()
-    if hmac.compare_digest(st.session_state.get("global_access", ""), fingerprint):
-        if st.button("Lock live analysis"):
-            st.session_state.pop("global_access", None)
-            st.session_state.pop("global_result", None)
-            st.session_state.pop("global_metadata", None)
-            st.rerun()
+def credentials_ready():
+    try:
+        load_credentials()
         return True
-    with st.form("research_login", clear_on_submit=True):
-        entered = st.text_input("Research access password", type="password")
-        submit = st.form_submit_button("Unlock live analysis")
-    if submit:
-        if hmac.compare_digest(entered.strip().encode(), password.encode()):
-            st.session_state.global_access = fingerprint
-            st.rerun()
-        else:
-            st.error("Incorrect research password.")
-    return False
+    except SatelliteAPIError:
+        return False
 
 
-@st.cache_data(ttl=3600, max_entries=8, show_spinner=False)
+def session_remaining():
+    day = utc_day()
+    if st.session_state.get("quota_day") != day:
+        st.session_state.quota_day = day
+        st.session_state.quota_attempts = 0
+    return max(0, SESSION_LIMIT - st.session_state.get("quota_attempts", 0))
+
+
+@st.cache_data(ttl=86400, max_entries=12, show_spinner=False)
 def cached_analysis(bbox, dates):
+    # This executes only on a cache miss. Cached comparisons do not use credits.
+    validate_selection(bbox, dates)
+    load_credentials()
     limits = service_limits()
     if not limits["analysis_lock"].acquire(blocking=False):
-        raise SatelliteAPIError("Another satellite analysis is running. Please try again in a moment.")
+        raise SatelliteAPIError("Another comparison is running. Please try again shortly.")
     try:
-        if limits["last_analysis"] and time.monotonic()-limits["last_analysis"] < 15:
-            raise SatelliteAPIError("Please wait 15 seconds between new satellite requests.")
+        if session_remaining() <= 0:
+            raise SatelliteAPIError("This session has used its new-comparison allowance. Cached comparisons are still available.")
+        if limits["last_analysis"] and time.monotonic()-limits["last_analysis"] < COOLDOWN_SECONDS:
+            raise SatelliteAPIError(f"Wait {COOLDOWN_SECONDS} seconds between new comparisons.")
+        try:
+            reserve()
+        except QuotaExceeded as error:
+            raise SatelliteAPIError(str(error)) from None
+        except (OSError, sqlite3.Error):
+            raise SatelliteAPIError("The usage budget is temporarily unavailable. New requests are paused.") from None
+        st.session_state.quota_attempts += 1
         limits["last_analysis"] = time.monotonic()
         return run_global_analysis(list(bbox), *dates, width=GRID_SIZE, height=GRID_SIZE)
     finally:
         limits["analysis_lock"].release()
+
+
+def render_usage():
+    if not credentials_ready():
+        st.info("Live comparisons are temporarily unavailable. The research archive can be explored without an API connection.")
+        st.button("Open published observations", on_click=lambda: setattr(st.session_state, "main_navigation", "Imagery"),
+                  width="stretch")
+        return False
+    try:
+        budget = remaining()
+    except (OSError, sqlite3.Error):
+        st.warning("The public usage budget is temporarily unavailable.")
+        return False
+    st.caption(f"Public access · {session_remaining()} of {SESSION_LIMIT} new comparisons left in this session. "
+               f"{budget} of {DAILY_LIMIT} shared daily comparisons left (UTC). Saved comparisons may be reused for 24 hours.")
+    return True
 
 
 def make_report(result, metadata):
@@ -398,22 +410,27 @@ def render_results(result, metadata):
 
 def render():
     initialize_state()
-    left, right = st.columns([1, 2.1], gap="large")
+    # A map-first workspace with a compact control panel. On narrow screens the
+    # native Streamlit columns stack without clipping widgets.
+    left, right = st.columns([1, 2.25], gap="large")
     with left:
-        render_location_search()
+        with st.container(border=True, key="explorer_controls"):
+            render_location_search()
+            st.divider()
+            dates = render_dates()
+            st.divider()
+            st.subheader("Compare observations")
+            allowed = render_usage()
+            analyse_clicked = st.button("Analyse selected region", type="primary", disabled=not allowed,
+                                        width="stretch")
     with right:
-        render_map()
-    dates = render_dates()
-    st.divider()
-    st.subheader("Run satellite analysis")
-    allowed = access_allowed()
-    analyse_clicked = st.button("Analyse selected region", type="primary", disabled=not allowed,
-                                width="stretch")
+        with st.container(key="explorer_map"):
+            render_map()
     if analyse_clicked and allowed:
-        bbox = list(st.session_state.global_bbox)
+        bbox = [round(v, 6) for v in st.session_state.global_bbox]
         try:
             validate_selection(bbox, dates)
-            with st.spinner("Retrieving the two Sentinel-2 observation windows and calculating vegetation change…"):
+            with st.spinner("Retrieving Sentinel-2 observations and calculating vegetation change…"):
                 result = cached_analysis(tuple(bbox), tuple(dates))
             st.session_state.global_result = result
             st.session_state.global_metadata = {
@@ -422,17 +439,17 @@ def render():
                 "recent_start": str(dates[2]), "recent_end": str(dates[3]),
                 "source": "Copernicus Sentinel-2 L2A", "grid": f"{GRID_SIZE} × {GRID_SIZE}"
             }
-            st.success("Regional analysis completed.")
+            st.rerun()
         except (ValueError, SatelliteAPIError) as exc:
             st.error(str(exc))
         except requests.RequestException:
             st.error("The satellite service could not be reached. Try again later.")
         except Exception:
             logging.getLogger(__name__).exception("Global satellite analysis failed")
-            st.error("Satellite analysis could not finish. Try another observation window or check the service configuration.")
-    if allowed and st.session_state.global_result is not None:
+            st.error("Satellite analysis could not finish. Try another observation period or try again later.")
+    if st.session_state.global_result is not None:
         metadata = st.session_state.global_metadata
         previous_dates = tuple(metadata[k] for k in ("baseline_start","baseline_end","recent_start","recent_end"))
-        if metadata["bbox"] != st.session_state.global_bbox or previous_dates != tuple(map(str, dates)):
-            st.info("The results below are from the last successful analysis. Run again to update the selected region and dates.")
+        if metadata["bbox"] != [round(v, 6) for v in st.session_state.global_bbox] or previous_dates != tuple(map(str, dates)):
+            st.info("Showing your previous successful comparison. Run again to analyse the current selection.")
         render_results(st.session_state.global_result, metadata)
