@@ -40,9 +40,10 @@ def style_chart(fig):
         template="plotly_white",
         paper_bgcolor="rgba(0,0,0,0)",
         plot_bgcolor="rgba(0,0,0,0)",
-        font_color="#203B2B",
+        font_color="#18372d",
         font_family="Arial",
-        height=400
+        height=360,
+        margin=dict(l=20, r=20, t=48, b=24)
     )
 
     return fig
@@ -469,28 +470,17 @@ def render():
         st.markdown("### System Architecture")
 
         stages = [
-            ("01", "Sentinel-2 Data Acquisition"),
-            ("02", "Raster Alignment and Cloud Masking"),
-            ("03", "NDVI Calculation"),
-            ("04", "Vegetation Change Classification"),
-            ("05", "Candidate Hotspot Detection"),
-            ("06", "Weak-label Generation"),
-            ("07", "Spatial Dataset Preparation"),
-            ("08", "U-Net Training and Evaluation"),
-            ("09", "Full-image AI Inference"),
-            ("10", "Hybrid Hotspot Extraction"),
-            ("11", "SQLite Database"),
-            ("12", "Interactive Streamlit Dashboard")
+            ("Satellite preparation", "Acquire, align and mask Sentinel-2 imagery; calculate NDVI and vegetation change."),
+            ("Weak labels and dataset", "Extract candidate clusters and create buffered spatial training, validation and test splits."),
+            ("Model and inference", "Train and evaluate the U-Net, then run overlapping-window inference and compare detection methods."),
+            ("Research delivery", "Extract hybrid candidate geometry, store the results in SQLite and expose them through the dashboard.")
         ]
-
-        for number, stage in stages:
-
-            st.markdown(
-                f"**{number} — {stage}**"
-            )
-
-            if number != "12":
-                st.caption("↓")
+        a, b = st.columns(2)
+        for i, (name, description) in enumerate(stages):
+            with (a if i % 2 == 0 else b):
+                with st.container(border=True):
+                    st.markdown(f"**{name}**")
+                    st.write(description)
 
         st.divider()
 
